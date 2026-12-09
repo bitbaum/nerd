@@ -1,0 +1,35 @@
+# pnpm 11 refuses to run a dependency's build script unless it is approved
+# here, and it EXITS NON-ZERO when one is neither approved nor refused — so
+# without this file a fresh product cannot install, the deploy dies before the
+# build, and a fully provisioned host serves 502. pnpm 11 no longer reads the
+# "pnpm" field in package.json; a setting written there is present and inert.
+allowBuilds:
+  # native image codec next uses for image optimisation
+  sharp: true
+  # native resolver used by eslint-config-next
+  unrs-resolver: true
+  # Vitest and drizzle-kit need esbuild's binary
+  esbuild: true
+  # prebuilt binaries ship with these; their install scripts are not needed
+  "@parcel/watcher": false
+  "@swc/core": false
+
+# Our own packages are published by our own tagged workflows and are refused by
+# minimumReleaseAge until they age, which fails `pnpm install --frozen-lockfile`
+# with a bare exit 1. One scope glob covers every @bitbaum package, including
+# ones published tomorrow; the four unscoped ones are named (fleet SHARED.md,
+# "If one breaks").
+minimumReleaseAgeExclude:
+  - "@bitbaum/*"
+  - limitkit
+  - bip-kit
+  - threadkit
+  - ai-forms
+
+# drizzle-kit still reaches esbuild <=0.24 through the legacy @esbuild-kit
+# loader (GHSA-67mh-4wv8-2f99: its dev server answers any website). Nothing
+# here runs that server, but a known advisory in the lockfile is a standing
+# alert on every product made from this starter — so the loader gets the
+# patched esbuild. `pnpm run db:generate` is exercised by the template check.
+overrides:
+  "@esbuild-kit/core-utils>esbuild": ^0.25.0
