@@ -33,3 +33,7 @@ minimumReleaseAgeExclude:
 # patched esbuild. `pnpm run db:generate` is exercised by the template check.
 overrides:
   "@esbuild-kit/core-utils>esbuild": ^0.25.0
+  # 2026-12-18: vite >=8.3.0 <8.3.7 (critical: a network-exposed dev server
+  # runs remote code), reached through better-auth's dependency on vitest.
+  # Never served; it keeps `pnpm audit --prod` green (fleet templates/app).
+  vite@8: ^8.3.7
