@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE } from "@/lib/site";
 import { useMemo, useState } from "react";
 import { button, buttonQuiet, card, errorText, input, notice } from "@/components/ui";
 import {
@@ -86,7 +87,7 @@ export function NerdApp() {
       setResult(json.data);
       setTab("papers");
     } catch {
-      setError("Network error reaching Nerd API.");
+      setError(`Network error reaching ${SITE.title}.`);
     } finally {
       setLoading(false);
     }
