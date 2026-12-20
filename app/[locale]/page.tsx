@@ -17,12 +17,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-display-2 text-fg-primary">
-            Open literature, verifiable experiments, zero gatekeepers.
+            Open literature, open questions, no gatekeepers.
           </h1>
           <p className="mt-3 max-w-2xl text-lg leading-relaxed text-fg-secondary">
             Query OpenAlex, arXiv, and PubMed live, surface research gaps and daily discovery
-            questions, run bounded verifiable auto-research loops, and publish pre-registered
-            findings to OrangeCat &amp; Nostr.
+            questions, try a simulated preview of a bounded auto-research loop, and hand a finding
+            to OrangeCat to publish.
           </p>
         </div>
         <a href={ORANGECAT_ORIGIN} target="_blank" rel="noopener noreferrer" className={link}>

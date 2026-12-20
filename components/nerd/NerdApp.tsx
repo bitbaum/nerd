@@ -271,16 +271,17 @@ export function NerdApp() {
           <div className={`${card} space-y-4`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-lg font-semibold text-fg-primary">
-                Verifiable Auto-Research &amp; Bounded Meta-Improvement
+                Auto-Research Loop (simulated preview)
               </h2>
               <span className="rounded-md border border-subtle px-2 py-1 font-mono text-xs text-fg-secondary">
                 eval SHA-256: {spec.evaluatorHash.slice(0, 12)}…
               </span>
             </div>
             <p className="text-sm text-fg-secondary">
-              Every candidate run is checked against the locked evaluator hash and budget cap.
-              Negative/reverted runs stay in the append-only ledger so failed paths are never lost;
-              recursive playbook upgrades always require human sign-off.
+              The runs below are simulated in your browser; no experiment is executed. Each one is
+              checked against the locked evaluator hash and budget cap. Negative/reverted runs stay
+              in the append-only ledger so failed paths are never lost; recursive playbook upgrades
+              always require human sign-off.
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
               <input
@@ -304,7 +305,7 @@ export function NerdApp() {
                 }
                 className={button}
               >
-                Run verified candidate (ablation)
+                Simulate a candidate run (ablation)
               </button>
               <button
                 type="button"
@@ -386,7 +387,7 @@ export function NerdApp() {
                 rel="noopener noreferrer"
                 className={`${buttonQuiet} mt-2`}
               >
-                Publish pre-registered finding &rarr;
+                Draft it on OrangeCat &rarr;
               </a>
             </div>
           </div>
