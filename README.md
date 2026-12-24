@@ -26,8 +26,8 @@ the suite recreates its schema).
 - **Security** — a nonce-based Content-Security-Policy, HSTS, no framing, no
   referrer, camera/microphone/location/payment switched off; rate limits on
   every sign-in path; provider tokens never stored; secrets sealed at rest.
-- **A model** — `POST /api/ai` through `@bitbaum/ai-kit`, on the shared free
-  chain or the person's own key (Account → Your own model).
+- **A model** — `POST /api/ai` through `@bitbaum/ai-kit`, on free
+  models or the person's own key (Account → Your own model).
 - **`/api/health`** — green only when the database answers and accounts work.
 - **Roadmap and changelog** at `/roadmap` and `/changelog`, from `ROADMAP.md`
   and `CHANGELOG.md` via Loki's fleet map.

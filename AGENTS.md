@@ -90,7 +90,8 @@ role:grant` changes it. People may be pseudonymous: never require a real name.
   SQL in the PR. The box applies new migrations forward-only and refuses
   destructive ones.
 - The model call is `@bitbaum/ai-kit` `complete()` (`lib/ai.ts`). No vendor
-  SDK, no hand-rolled fetch to a model, no pinned model id.
+  SDK, no hand-rolled fetch to a model, no pinned model id. Which model serves
+  whom is decided only in `lib/model.ts`: a free user always gets a `:free` one.
 - `ROADMAP.md` and `CHANGELOG.md` are the public record; Loki's fleet map
   ingests them and `/roadmap` and `/changelog` render the map. A user-facing
   change adds a changelog line in the same pull request.
