@@ -1,14 +1,30 @@
 # Roadmap
 
-## Now (v0.1)
+Where Nerd is going, in the order it is going there. Nothing is described as
+built unless it is.
 
-- Standalone DeSci research assistant on the Bitbaum fleet starter (`@bitbaum/design-tokens`, `@bitbaum/sitekit`, `@bitbaum/accountkit`, Drizzle + Postgres, EN/DE/FR, Loki feedback widget).
-- Live open-science literature search across OpenAlex, arXiv, and PubMed with DOI deduplication.
-- Methodology systematization, structural gap detection, Daily Discovery Question, and cited Markdown drafts.
-- Verifiable auto-research & bounded recursive self-improvement engine: SHA-256 locked immutable evaluator, run/cost budget caps, append-only negative-result ledger, human-gated playbook upgrades, Loki dispatch payload, and OrangeCat Open-Science / NIP-23 publish handoff.
+## Now
 
-## Next (v0.2)
+### Search open science and keep what you find {#open-science}
 
-- Postgres-backed persistent research libraries, experiment specs, and signed append-only ledgers (`drizzle/`).
-- Live Loki sandbox runner integration so `nerd-dev` and `nerd` execute isolated experiment commits and return verifiable metric diffs.
-- IPFS/Arweave artifact pinning and direct OrangeCat research funding & peer-review verdict integration.
+- [x] Live literature search across OpenAlex, arXiv and PubMed, without duplicates {#search}
+- [x] Methods in order, gaps in the research, a daily question and a draft with its sources {#synthesis}
+- [ ] Your research libraries are kept in your account
+
+### Research that can be checked {#checkable}
+
+- [x] A simulated preview of the research loop: a locked evaluator, a budget, and failed attempts kept {#loop}
+- [x] Hand a finding to OrangeCat to publish {#handoff}
+- [ ] Experiments really run, alone, on Loki, and come back with what changed
+
+### A complete site around it {#complete-site}
+
+- [x] A menu, a chat, a privacy page and every way to sign in {#site}
+- [ ] The research page speaks German and French
+
+## Next
+
+### Results that outlive us {#outlive}
+
+- [ ] Results are pinned on IPFS or Arweave
+- [ ] Funding and peer review through OrangeCat
