@@ -1,14 +1,5 @@
-import {
-  ChainExhaustedError,
-  chainFrom,
-  complete,
-  createHealthTracker,
-  freeChain,
-  usableChain,
-  type Env,
-  type Link,
-} from "@bitbaum/ai-kit";
-import { byokChain, type ByokConfig } from "@bitbaum/ai-kit/byok";
+import { ChainExhaustedError, complete, createHealthTracker, type Env } from "@bitbaum/ai-kit";
+import { modelRoute, type ModelUser } from "@/lib/model";
 import { SITE } from "@/lib/site";
 
 /**
@@ -19,23 +10,18 @@ import { SITE } from "@/lib/site";
  *
  * Two ways to be served, and they never mix (fleet SHARED.md, "Your own
  * model", rule 4):
- *   - the free shared chain, from whichever vendor keys this deployment has
- *     (GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY — any one);
+ *   - this deployment's OPENROUTER_API_KEY, on the model lib/model.ts resolves:
+ *     a free user only ever gets a `:free` one;
  *   - the person's own key, sealed at rest (lib/own-model.ts). Their key serves
  *     only their model and is never charged to the free budget or health.
  *
  * Nothing here logs a prompt or a reply.
  */
-const ENV_PREFIX = "APP";
 const health = createHealthTracker();
 
-/** The free chain this deployment can walk. APP_MODEL picks a starting point, never a pin. */
-export function freeLinks(env: Env): Link[] {
-  return chainFrom(env[`${ENV_PREFIX}_MODEL`], usableChain(freeChain(ENV_PREFIX), env));
-}
-
+/** Can this deployment serve a free user at all? */
 export function freeAvailable(env: Env): boolean {
-  return freeLinks(env).length > 0;
+  return modelRoute({}, env).chain.length > 0;
 }
 
 export const MAX_PROMPT = 4_000;
@@ -48,7 +34,7 @@ export async function ask(
   prompt: string,
   options: {
     env: Env;
-    ownModel?: ByokConfig | null;
+    user: ModelUser;
     signal?: AbortSignal;
     fetchImpl?: typeof fetch;
   },
@@ -57,16 +43,9 @@ export async function ask(
   if (!text) return { ok: false, error: "empty_prompt" };
   if (text.length > MAX_PROMPT) return { ok: false, error: "too_long" };
 
-  const own = options.ownModel ?? null;
-  let chain: Link[];
-  let env = options.env;
-  let extraHeaders: Record<string, string> | undefined;
-  if (own) {
-    ({ chain, env, extraHeaders } = byokChain(own, { url: SITE.url, title: SITE.title }));
-  } else {
-    chain = freeLinks(options.env);
-    if (chain.length === 0) return { ok: false, error: "not_configured" };
-  }
+  const own = Boolean(options.user.ownModel);
+  const { chain, env, extraHeaders } = modelRoute(options.user, options.env);
+  if (chain.length === 0) return { ok: false, error: "not_configured" };
 
   try {
     const result = await complete({
@@ -84,7 +63,7 @@ export async function ask(
       signal: options.signal,
       fetchImpl: options.fetchImpl,
     });
-    return { ok: true, text: result.text, servedBy: result.id, ownModel: own !== null };
+    return { ok: true, text: result.text, servedBy: result.id, ownModel: own };
   } catch (error) {
     if (error instanceof ChainExhaustedError) return { ok: false, error: "busy" };
     throw error;

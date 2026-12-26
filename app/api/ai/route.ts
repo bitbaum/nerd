@@ -27,7 +27,7 @@ export async function POST(request: Request) {
 
   const outcome = await ask(parsed.data.prompt, {
     env: process.env,
-    ownModel: await loadOwnModel(user.id),
+    user: { ownModel: await loadOwnModel(user.id) },
     signal: request.signal,
   });
   if (outcome.ok) return Response.json({ text: outcome.text, ownModel: outcome.ownModel });
