@@ -84,16 +84,24 @@ role:grant` changes it. People may be pseudonymous: never require a real name.
 - Rate limits are limitkit, keyed on the proxy's hop (`lib/limits.ts`). Never
   key on the first `X-Forwarded-For` entry.
 - Every string a reader sees is in `messages/en.json`, `de.json`, `fr.json`;
-  the parity test fails on a missing key. German uses Swiss spelling (ss,
+  `pnpm run check:messages` (`langkit check`, part of `verify`) fails on a
+  missing, extra or empty key, a dropped `{argument}` or `<tag>`, a plural
+  without a form the language needs, or a ß in German. German uses Swiss spelling (ss,
   never ß). Link with `@/i18n/navigation`, never `next/link`.
 - Schema changes: edit `lib/db/schema.ts`, `pnpm run db:generate`, review the
   SQL in the PR. The box applies new migrations forward-only and refuses
   destructive ones.
 - The model call is `@bitbaum/ai-kit` `complete()` (`lib/ai.ts`). No vendor
   SDK, no hand-rolled fetch to a model, no pinned model id.
-- `ROADMAP.md` and `CHANGELOG.md` are the public record; Loki's fleet map
-  ingests them and `/roadmap` and `/changelog` render the map. A user-facing
+- `ROADMAP.md` and `CHANGELOG.md` are the public record; they ship with the
+  build and `/roadmap` and `/changelog` render them. A user-facing
   change adds a changelog line in the same pull request.
+- Installed is not used: `lib/wired.test.ts` fails when a component is on no
+  page, and `/api/health` lists under `off` what is built but not switched on.
+- The header, the phone's tab bar and the account corner are sitekit's and
+  accountkit's (`components/Masthead.tsx`); a product changes the destinations
+  and the tokens, not the structure (fleet `SHARED.md`, "What every product
+  starts with").
 - Every secret the app reads is named in `.env.example`.
 
 For shared authentication behavior, fix the source in `@bitbaum/accountkit`,
